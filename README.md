@@ -1,34 +1,35 @@
-# Soffi Figma Plugin
+# Make In All Fonts
 
-## About
+A Figma plugin that takes a selected frame and generates a copy of it in every installed font on your system — organized into classified groups for quick visual comparison.
 
-A well-structured Figma plugin built with React + TypeScript. Features modular architecture with separate plugin/UI layers, comprehensive type definitions, and shadcn/ui components. Includes design token inspection, variable extraction, and deep analysis capabilities inspired by Tokens Studio.
+## What it does
 
-## Quickstart
+1. Select a frame containing text layers
+2. The plugin classifies all your installed fonts into groups (Serif, Sans, Script, Display, Monospace, etc.) with subgroups (e.g. Sans > Geometric > Rounded)
+3. Pick which groups to generate
+4. Hit "Make In All Fonts" — the plugin clones your frame for each font, swaps all text to that typeface, and lays them out in labeled grid clusters
 
-- Run `yarn` to install dependencies.
-- Run `yarn build:watch` to start webpack in watch mode.
-- Open `Figma` -> `Plugins` -> `Development` -> `Import plugin from manifest...` and choose `manifest.json` file from this repo.
+Each cluster is labeled with its classification and font count. Each frame clone is labeled with the font family name. Font style matching is preserved where possible (Bold stays Bold, etc.).
 
-## Scaffolding
+## Font classification
 
-**Plugin Structure:**
-- `/src/plugin/` - Figma API layer (controller, handlers, utilities)
-- `/src/app/` - React UI layer (components, services, types)
-- `/src/app/components/features/` - Feature-specific components
-- `/src/app/types/` - TypeScript interfaces and types
-- `/src/app/services/` - Plugin messaging and communication
+Fonts are tagged using keyword heuristics on the family name. A font can receive multiple tags, which combine into subgroups:
 
-**Key Files:**
-- [controller.ts](./src/plugin/controller.ts) - Main plugin entry point
-- [App.tsx](./src/app/components/App.tsx) - React UI root
-- [selection.ts](./src/app/types/selection.ts) - Core type definitions
-- [deepInspector.ts](./src/plugin/utils/deepInspector.ts) - Token extraction logic
+Serif, Sans, Mono, Slab, Script, Handwritten, Display, Decorative, Blackletter, Grotesque, Humanist, Geometric, Rounded, Condensed, Wide, Pixel, Stencil, Brush, Calligraphic, Inline, Outline
 
-## Toolings
+For example, "Nunito Sans" would be classified as `Sans > Geometric > Rounded`.
 
-This repo is using:
+## Setup
 
-- React + Webpack
-- TypeScript
-- Prettier precommit hook
+```bash
+npm install
+npm run build:watch
+```
+
+In Figma: Plugins > Development > Import plugin from manifest > select `manifest.json`
+
+## Stack
+
+- React + TypeScript + Webpack
+- Tailwind CSS + shadcn/ui
+- Figma Plugin API
